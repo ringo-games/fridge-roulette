@@ -1920,6 +1920,19 @@ svg text { font-family: var(--font); }
   background: linear-gradient(180deg, #a9efff 0%, #66caf2 60%, #4cb4e8 100%);
   box-shadow: 0 6px 0 #1c5c94;
 }
+.btn-title-back {
+  height: 48px;
+  border-radius: 16px;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: #e6efff;
+  background: linear-gradient(180deg, #33477e 0%, #22325e 100%);
+  box-shadow: 0 5px 0 #0d1732;
+}
+.btn-title-back:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0d1732;
+}
 .res-foot {
   text-align: center;
   font-size: 10px;
@@ -1987,6 +2000,7 @@ svg text { font-family: var(--font); }
   .res-stat b { font-size: 22px; }
   .btn-share { height: 46px; font-size: 15px; }
   .btn-replay { height: 46px; font-size: 17px; }
+  .btn-title-back { height: 44px; font-size: 14px; }
   .judge-photo { width: min(74%, 220px); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2265,6 +2279,7 @@ svg text { font-family: var(--font); }
             <span>で結果をシェア</span>
           </a>
           <button class="big-btn btn-replay" id="replayBtn" type="button">もう1回開ける</button>
+          <button class="big-btn btn-title-back" id="titleBackBtn" type="button">タイトルに戻る</button>
         </div>
       </div>
       <div class="res-foot">※ 食べるか捨てるかは自己責任。現実の食品はちゃんと確認してね。</div>
@@ -4344,6 +4359,45 @@ svg text { font-family: var(--font); }
   /* ============================================================
      RESULT
      ============================================================ */
+  function returnToTitle() {
+    clearTimers();
+    hideJudge();
+    closeDex();
+    state.pendingEnd = null;
+    state.phase = 'title';
+    state.cosmic = false;
+    state.event = null;
+    state.round = 0;
+    state.survival = 0;
+    state.sniffLevel = 0;
+    state.roundSniffs = 0;
+    state.totalSniffs = 0;
+    state.tossStreak = 0;
+    state.bulbTaps = 0;
+    state.sndToggles = 0;
+    state.cosmicUsed = false;
+    state.eggUsed = false;
+    state.doorUsed = false;
+    // stop effects / voice / cosmic BGM (saved stats in localStorage stay untouched)
+    Voice.stopAll();
+    exitCosmicMode();
+    Sound.stopHum();
+    clearTimeout(toastTimer);
+    $('toast').classList.remove('show', 'cosmic-toast', 'egg-toast', 'door-toast');
+    $('stage').classList.remove('cosmic', 'egg', 'door');
+    $('stageFlash').classList.remove('show', 'toss');
+    $('smellLayer').innerHTML = '';
+    $('bulbBtn').classList.remove('flk', 'solved');
+    $('confettiLayer').innerHTML = '';
+    $('screen-result').classList.remove('god');
+    $('choices').classList.remove('locked');
+    $('eatBtn').disabled = false;
+    $('tossBtn').disabled = false;
+    $('sniffBtn').disabled = false;
+    showScreen('title');
+    if (Sound.isEnabled()) Sound.startHum();
+  }
+
   function endRun(endingId, extra = {}) {
     clearTimers();
     hideJudge();
@@ -4525,6 +4579,7 @@ svg text { font-family: var(--font); }
   $('tossBtn').addEventListener('click', () => { Sound.unlock(); choose('toss'); });
   $('quitBtn').addEventListener('click', quitRun);
   $('replayBtn').addEventListener('click', () => { Sound.unlock(); Sound.click(); newRun(); });
+  $('titleBackBtn').addEventListener('click', () => { Sound.unlock(); Sound.click(); returnToTitle(); });
   $('bulbBtn').addEventListener('click', onBulbTap);
   $('judgeOverlay').addEventListener('pointerdown', onJudgeTap);
   $('titleProbBadge').addEventListener('click', onTitleEggTap);
