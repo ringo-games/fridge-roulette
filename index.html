@@ -2092,6 +2092,33 @@ svg text { font-family: var(--font); }
   letter-spacing: 0.03em;
 }
 
+/* ---------- OFUSE support link (subtle) ---------- */
+.ofuse-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 6px 14px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+  text-decoration: none;
+  border: 1.5px dashed rgba(130, 170, 230, 0.3);
+  border-radius: 999px;
+  background: rgba(10, 22, 46, 0.45);
+  flex: 0 0 auto;
+  z-index: 2;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.ofuse-link:active {
+  color: var(--bulb);
+  border-color: rgba(255, 224, 138, 0.55);
+  background: rgba(40, 34, 16, 0.55);
+}
+
 /* god confetti */
 .confetti-layer {
   position: absolute;
@@ -2143,6 +2170,7 @@ svg text { font-family: var(--font); }
   .title-fridge { width: min(44vw, 150px); }
   .title-h1 { font-size: 27px; }
   .title-foot { display: none; }
+  .ofuse-link { min-height: 36px; margin-top: 2px; padding: 4px 12px; font-size: 10px; }
   .bubble { min-height: 46px; }
   .bubble .nose { width: 28px; height: 28px; font-size: 14px; }
   .res-card { gap: 6px; padding: 10px; }
@@ -2324,6 +2352,7 @@ svg text { font-family: var(--font); }
       <span><b>3</b> 8品で 1/256</span>
     </div>
     <div class="title-foot" id="titleFoot">※ 食べるか捨てるかは自己責任。現実の食品はちゃんと確認してね。</div>
+    <a class="ofuse-link" href="https://ofuse.me/b8cfc217" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span>OFUSEで応援する</a>
   </section>
 
   <!-- ============ GAME ============ -->
@@ -2437,6 +2466,7 @@ svg text { font-family: var(--font); }
         </div>
       </div>
       <div class="res-foot">※ 食べるか捨てるかは自己責任。現実の食品はちゃんと確認してね。</div>
+      <a class="ofuse-link" href="https://ofuse.me/b8cfc217" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span>OFUSEで応援する</a>
     </div>
   </section>
 
